@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energi Remaja: Lawan KEK Bersama!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 50%, #FFD700 100%);
+            background-attachment: fixed;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(45deg, #FFD700, #FF6347);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            animation: pulse 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        nav {
+            background: linear-gradient(90deg, #32CD32, #228B22);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #FFD700;
+            transition: all 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        nav a:hover {
+            color: #FFD700;
+            transform: translateY(-3px);
+        }
+        section {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            animation: slideIn 1s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            color: #FF6347;
+            border-bottom: 5px solid #FFD700;
+            padding-bottom: 15px;
+            font-size: 2em;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .info-box {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #E0FFFF, #F0FFF0);
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .info-box:hover {
+            transform: scale(1.02);
+        }
+        .info-box i {
+            font-size: 3em;
+            margin-right: 20px;
+            color: #32CD32;
+            animation: spin 3s infinite linear;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .highlight {
+            background: linear-gradient(90deg, #FFFACD, #FFE4B5);
+            padding: 15px;
+            border-left: 8px solid #FFD700;
+            font-weight: bold;
+            border-radius: 10px;
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #FFD700; }
+            to { box-shadow: 0 0 20px #FFD700; }
+        }
+        .quiz {
+            background: linear-gradient(135deg, #E0FFFF, #D3D3D3);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .quiz button {
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 10px;
+            margin: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        .quiz button:hover {
+            background: linear-gradient(45deg, #228B22, #006400);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .tip-card {
+            background: linear-gradient(135deg, #F0FFF0, #FFFACD);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        .tip-card:hover::before {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .tip-card i {
+            font-size: 4em;
+            color: #FFD700;
+            margin-bottom: 10px;
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        footer {
+            background: linear-gradient(90deg, #333, #555);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.1);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .infografis {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .infografis img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .infografis img:hover {
+            transform: scale(1.05);
+        }
+        .emoji {
+            font-size: 2em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-bolt"></i> Energi Remaja: Lawan KEK Bersama! <span class="emoji">⚡</span></h1>
+        <p>Pelajari tentang Kekurangan Energi Kronis (KEK) dan bagaimana mencegahnya untuk hidup lebih sehat! <span class="emoji">🌟</span></p>
+    </header>
+    <nav>
+        <a href="#pengertian">Pengertian KEK</a>
+        <a href="#penyebab">Penyebab Utama</a>
+        <a href="#gejala">Gejala Umum</a>
+        <a href="#dampak">Dampak Kesehatan</a>
+        <a href="#pencegahan">Pencegahan & Penanganan</a>
+        <a href="#quiz">Quiz Interaktif</a>
+        <a href="#tips">Tips Harian</a>
+    </nav>
+
+    <section id="pengertian">
+        <h2><i class="fas fa-info-circle"></i> Apa Itu Kekurangan Energi Kronis (KEK)? <span class="emoji">🤔</span></h2>
+        <div class="info-box">
+            <i class="fas fa-lightbulb"></i>
+            <p>Kekurangan Energi Kronis (KEK) adalah kondisi di mana tubuh remaja kekurangan energi yang cukup untuk aktivitas sehari-hari. Ini sering terjadi karena asupan kalori yang tidak mencukupi dibandingkan dengan kebutuhan tubuh. KEK dapat memengaruhi pertumbuhan, kesehatan, dan prestasi belajar. Ingat, KEK bisa dicegah dengan pola makan bergizi seimbang, gaya hidup sehat, serta dukungan dari keluarga dan sekolah! <span class="emoji">🍎</span></p>
+        </div>
+        <div class="highlight">
+            <p>Fakta Menarik: Remaja membutuhkan energi ekstra untuk pertumbuhan, jadi pastikan makan 3 kali sehari plus camilan sehat! <span class="emoji">🥦</span></p>
+        </div>
+    </section>
+
+    <section id="penyebab">
+        <h2><i class="fas fa-exclamation-triangle"></i> Penyebab Utama KEK <span class="emoji">⚠️</span></h2>
+        <div class="info-box">
+            <i class="fas fa-utensils"></i>
+            <p>Penyebab utama KEK meliputi pola makan yang tidak seimbang, seperti melewatkan sarapan atau makan junk food berlebihan. Faktor lain adalah kurangnya aktivitas fisik, stres, atau masalah kesehatan seperti infeksi kronis. Dukungan dari keluarga dan sekolah sangat penting untuk membangun kebiasaan makan sehat. <span class="emoji">🏃‍♂️</span></p>
+        </div>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/uHdtDYIq8xo" title="Video Edukasi: Penyebab KEK pada Remaja" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="gejala">
+        <h2><i class="fas fa-stethoscope"></i> Gejala Umum yang Terjadi <span class="emoji">😴</span></h2>
+        <div class="info-box">
+            <i class="fas fa-tired"></i>
+            <p>Gejala KEK meliputi kelelahan kronis, penurunan berat badan, sulit berkonsentrasi, dan sering sakit. Remaja mungkin merasa lemah saat berolahraga atau belajar. Jika kamu merasakan ini, bicarakan dengan orang tua atau guru untuk mendapatkan bantuan. <span class="emoji">💪</span></p>
+        </div>
+        <div class="highlight">
+            <p>Tips: Jika kamu sering merasa lelah, coba tambahkan buah-buahan dan sayuran ke dalam makanmu! <span class="emoji">🍇</span></p>
+        </div>
+    </section>
+
+    <section id="dampak">
+        <h2><i class="fas fa-chart-line"></i> Dampak terhadap Kesehatan dan Prestasi <span class="emoji">📈</span></h2>
+        <div class="info-box">
+            <i class="fas fa-heartbeat"></i>
+            <p>KEK dapat menyebabkan masalah kesehatan seperti anemia, gangguan pertumbuhan, dan penurunan imunitas. Pada prestasi, remaja mungkin sulit fokus di sekolah, mengalami penurunan nilai, atau kurang aktif dalam kegiatan sosial. Pencegahan melalui makan seimbang dan gaya hidup sehat akan membantu kamu tetap energik dan sukses! <span class="emoji">🎓</span></p>
+        </div>
+        <div class="infografis">
+            <img src="https://via.placeholder.com/800x600?text=Infografis+Dampak+KEK+pada+Remaja" alt="Infografis Dampak KEK pada Remaja">
+            <p>Infografis ini menunjukkan dampak KEK terhadap kesehatan dan prestasi remaja. (Ganti dengan gambar infografis asli jika tersedia)</p>
+        </div>
+    </section>
+
+    <section id="pencegahan">
+        <h2><i class="fas fa-shield-alt"></i> Cara Pencegahan dan Penanganannya <span class="emoji">🛡️</span></h2>
+        <div class="info-box">
+            <i class="fas fa-apple-alt"></i>
+            <p>Pencegahan KEK dimulai dari pola makan bergizi seimbang dengan karbohidrat, protein, lemak sehat, vitamin, dan mineral. Tambahkan olahraga rutin, istirahat cukup, dan kelola stres. Jika sudah terkena KEK, konsultasikan dengan dokter untuk suplemen atau perubahan pola makan. Ingat, dukungan keluarga (seperti makan bersama) dan sekolah (seperti program gizi) sangat krusial untuk mencegah KEK! <span class="emoji">👨‍👩‍👧‍👦</span></p>
+        </div>
+        <div class="highlight">
+            <p>Pesan Penting: KEK dapat dicegah dengan pola makan bergizi seimbang, gaya hidup sehat, dan dukungan dari keluarga serta sekolah. Mulai hari ini dengan sarapan sehat! <span class="emoji">🌞</span></p>
+        </div>
+    </section>
+
+    <section id="quiz" class="quiz">
+        <h2><i class="fas fa-question-circle"></i> Quiz Interaktif: Apakah Kamu Tahu Tentang KEK? <span class="emoji">🧠</span></h2>
+        <p>Jawab pertanyaan berikut untuk menguji pengetahuanmu! <span class="emoji">✨</span></p>
+        <p>1. Apa penyebab utama KEK?</p>
+        <button onclick="alert('Benar! Pola makan tidak seimbang adalah penyebab utama. 🎉')">Pola makan tidak seimbang</button>
+        <button onclick="alert('Salah. Coba lagi! 😅')">Terlalu banyak tidur</button>
+        <p>2. Gejala KEK termasuk...</p>
+        <button onclick="alert('Benar! Kelelahan kronis adalah gejala umum. 👍')">Kelelahan kronis</button>
+        <button onclick="alert('Salah. Coba lagi! 🤔')">Tidur berlebihan</button>
+        <p>Selamat! Kamu telah belajar banyak. Bagikan dengan teman-temanmu! <span class="emoji">📣</span></p>
+    </section>
+
+    <section id="tips">
+        <h2><i class="fas fa-lightbulb"></i> Tips Harian untuk Lawan KEK <span class="emoji">💡</span></h2>
+        <div class="tips">
+            <div class="tip-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Makan Sarapan</h3>
+                <p>Mulai hari dengan oatmeal dan buah untuk energi penuh! <span class="emoji">🥣</span></p>
+            </div>
+            <div class="tip-card">
+                <i class="fas fa-running"></i>
+                <h3>Olahraga Rutin</h3>
